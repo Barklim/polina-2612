@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Полина, с днём рождения!</title>
+<style>
+@font-face{font-family:Party;src:url(title.ttf)}
+*{box-sizing:border-box}
+:root{--ink:#243e88;--red:#e43b30;--paper:#fffae9}
+body{margin:0;color:var(--ink);background-color:#fff9e9;background-image:linear-gradient(90deg,#7098ea45 50%,transparent 50%),linear-gradient(#7098ea45 50%,transparent 50%);background-size:44px 44px;font:18px/1.45 Arial,sans-serif}
+main{min-height:100svh;display:grid;place-items:center;padding:30px 16px}
+article{width:min(100%,760px);position:relative;text-align:center;background:var(--paper);border-radius:24px;padding:34px clamp(22px,6vw,72px);box-shadow:0 12px 30px #30416b33,0 3px #fff;outline:2px dashed #e86a56;outline-offset:-12px}
+header,footer{display:flex;align-items:center;justify-content:space-between;font: bold 13px monospace;text-transform:uppercase;letter-spacing:1.5px}
+header b{font-size:23px;color:var(--red)}
+footer{margin-top:24px;justify-content:center;gap:8px}
+footer i{height:8px;width:8px;border-radius:50%;background:#c9cde0}
+footer .on{background:var(--red);width:22px;border-radius:8px}
+button{color:white;background:var(--red);font:bold 18px Arial;border:0;border-radius:40px;padding:17px 30px;cursor:pointer;box-shadow:0 4px #a72220;transition:.18s}
+button:hover{transform:translateY(-3px)}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid #26409a;outline-offset:6px}
+h1,h2{font:normal clamp(27px,6vw,50px)/1.13 Party,Arial;margin:18px 0;color:var(--red);letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(42px,11vw,100px);margin:14px 0 0}
+.subtitle{font:italic bold clamp(26px,5vw,47px)/1.2 Georgia;margin:0}
+.scene{position:relative;width:min(100%,480px);margin:10px auto 18px;height:clamp(245px,39vh,370px)}
+.cat{position:absolute;height:79%;width:63%;object-fit:contain;object-position:center bottom;bottom:0;left:18.5%;filter:drop-shadow(3px 4px 0 #fff) drop-shadow(-3px -3px 0 white) drop-shadow(0 5px 3px #362b3525);transform:rotate(-5deg)}
+.hat{position:absolute;left:47%;bottom:63%;width:25%;height:34%;background:repeating-linear-gradient(15deg,#ffdf68 0 13%,var(--red) 13% 26%);clip-path:polygon(50% 0,100% 100%,0 100%);transform:translateX(-50%) rotate(-12deg)}
+.pom{position:absolute;left:calc(47% - 13px);top:0;width:28px;height:28px;background:var(--red);border-radius:100%}
+.star{position:absolute;color:#ffbd25;font:70px/1 Georgia;transform:rotate(12deg);left:6%;top:33%}
+.star:nth-child(2){left:80%;top:17%;font-size:48px;color:var(--red)}
+.star:nth-child(3){left:86%;top:65%;font-size:52px;color:var(--ink)}
+.star:nth-child(4){left:16%;top:7%;font-size:36px;color:var(--ink)}
+.sticker{margin:20px auto 14px;display:block;width:min(50%,220px);aspect-ratio:1;object-fit:cover;border:7px solid white;box-shadow:0 3px 14px #482a2626;transform:rotate(-5deg)}
+section{animation:appear .38s ease-out}
+p{max-width:455px;margin:16px auto 24px;text-wrap:pretty}
+blockquote{background:#dce7ff;border-radius:22px 22px 22px 2px;padding:14px 20px;width:fit-content;margin:20px auto;font-size:21px;font-weight:bold}
+small{display:block;font: bold 13px monospace;text-transform:uppercase;letter-spacing:1px;margin:24px 0 8px}
+.back{background:none;color:var(--ink);box-shadow:none;padding:10px;font-size:15px}
+.cake{margin:100px auto 32px;width:195px;height:104px;position:relative;background:repeating-linear-gradient(#ff94a4 0 24px,#ffe095 24px 40px);border-radius:14px;border-bottom:8px solid #bd6037;box-shadow:0 10px 0 -3px #748eda}
+.cake:after{content:"";position:absolute;inset:-5px 0 auto;height:29px;background:radial-gradient(circle at 50% 10%,#fff 63%,transparent 65%) 0 0/33px 30px}
+.cake i{display:inline-block;width:12px;height:53px;margin:0 11px;position:relative;top:-52px;background:repeating-linear-gradient(45deg,#668ee9 0 6px,white 6px 11px)}
+.cake i:before{content:"";position:absolute;left:-3px;top:-31px;width:18px;height:28px;background:#ffb500;border-radius:80% 10% 70% 50%;transform:rotate(-20deg);animation:flicker .7s infinite alternate}
+.out i:before{display:none}
+.confetti{position:fixed;top:-24px;width:9px;height:16px;pointer-events:none;animation:fall 3s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(620deg)}}
+@keyframes flicker{to{transform:rotate(-32deg) scale(.91)}}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}}
+@media(max-width:550px){main{padding:14px 10px}article{padding:27px 22px}header{font-size:11px}body{font-size:17px}.scene{height:min(75vw,325px)}.star{font-size:44px;left:2%}button{font-size:16px;padding:16px 21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+
+.chat{display:flex;flex-direction:column;align-items:flex-start;max-width:400px;margin:20px auto;gap:5px;text-align:left;font-size:16px}
+.chat div{padding:9px 14px;border-radius:17px 17px 17px 4px;background:#dce7ff;max-width:90%;overflow-wrap:anywhere}
+.chat .me{background:#ffdfd7;align-self:flex-end;border-radius:17px 17px 4px 17px;color:#8f2d26}
+.cake{background:repeating-linear-gradient(#ffebbc 0 15px,#fff 15px 25px,#ce2852 25px 32px,#fff 32px 38px)}
+.berries{display:flex;position:absolute;inset:-12px 0 auto;z-index:2;justify-content:space-around}
+.berries b{width:26px;height:24px;border-radius:55% 55% 40% 40%;background:radial-gradient(circle at 42% 42%,#ff6882 1px,#e21146 3px,#b60d43 4px) 0 0/8px 8px;transform:rotate(-12deg)}
+.berries b:nth-child(even){transform:rotate(15deg)}
+.sticker{width:min(42%,175px)}
+section:last-child p{font-size:17px}
+@media(max-width:410px){h2{font-size:24px}footer{letter-spacing:0;gap:2px}.back{font-size:13px;padding:8px 4px}}
+</style>
+<main>
+<article>
+<header><span>26 декабря</span><b>♥</b><span>от брата</span></header>
+<div id="pages" aria-live="polite">
+<section>
+<h1>Полина!</h1>
+<div class="subtitle">С днём рождения!</div>
+<div class="scene" aria-hidden="true"><span class="star">✦</span><span class="star">✷</span><span class="star">✧</span><span class="star">✷</span><img class="cat" src="cat.webp" alt=""><div class="hat"></div><div class="pom"></div></div>
+<button>Открыть подарочек</button>
+</section>
+<section hidden>
+<small>4 596 сообщений за год</small>
+<h2>Понимаем друг друга с полуслова</h2>
+<img class="sticker" src="25.webp" alt="Кот в недоумении">
+<div class="chat"><div>что это значит</div><div>милениальские мемы</div><div class="me">а ты не понимаешь смысл мема что ли?</div><div>нет</div></div>
+<button>Бывает и наоборот →</button>
+</section>
+<section hidden>
+<small>25 декабря · за день до праздника</small>
+<h2>Теперь я</h2>
+<img class="sticker" src="28.webp" alt="Кот ждёт ответа">
+<div class="chat"><div class="me">что значит сахзам?</div><div>ХАХАХПХАХАХПХАХ</div><div class="me">что значит сахзам ответьте</div></div>
+<p>В общем, в торт я его класть не стал.</p>
+<button>А торт-то какой?</button>
+</section>
+<section hidden>
+<small>Я, между прочим, запомнил</small>
+<h2>«Но меренговый я люблю больше»</h2>
+<img class="sticker" src="26.webp" alt="Кот с бананом под одеялом">
+<p>И следом отдельным сообщением, чтоб я, не дай бог, не перепутал...</p>
+<button>С чем?</button>
+</section>
+<section hidden>
+<h2>С малиной!</h2>
+<div class="cake" aria-label="Меренговый торт с малиной и тремя свечами" role="img"><i></i><i></i><i></i><div class="berries"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+<p>Загадывай. Я пока отвернусь.</p>
+<button>Задуть свечи</button>
+</section>
+<section hidden>
+<h2>С днём рождения, Полин!</h2>
+<img src="32.webp" class="sticker" alt="Кот в красных очках">
+<p>Есть у меня такая привычка. Вижу какую-нибудь хрень, ещё сам посмеяться не успел, а уже ищу, где ты у меня в телеге.</p>
+<p>Хочу, чтоб мы с тобой и лет в восемьдесят так же сидели, ржали. Только рядом, на одной кухне. И чтоб ты мне всё-таки объяснила, что такое сахзам.</p>
+<p>А если что случится, хоть в три ночи звони. Я поворчу, конечно, но приеду.</p>
+<p><strong>Люблю тебя. Брат ♥</strong></p>
+<button>Ещё конфетти!</button>
+</section>
+</div>
+<footer><button class="back" hidden>← Назад</button><span id="dots"></span><button class="back" hidden>Сначала</button></footer>
+</article>
+</main>
+<script>
+const pages = [...document.querySelectorAll('section')];
+const [back, start] = document.querySelectorAll('.back');
+const dots = document.querySelector('#dots');
+let current = 0;
+function show(index) {
+  current = index;
+  pages.forEach((page,i) => page.hidden = i !== index);
+  back.hidden = !index;
+  start.hidden = index !== pages.length - 1;
+  dots.replaceChildren(...pages.map((_,i) => {
+    const dot = document.createElement('i');
+    dot.style.display = 'inline-block';
+    dot.style.margin = '0 3px';
+    if (i === index) dot.className = 'on';
+    return dot;
+  }));
+  document.querySelector('.cake').classList.remove('out');
+  if (index === pages.length - 1) celebrate();
+  window.scrollTo(0,0);
+}
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(let i=0;i<75;i++){
+    const bit=document.createElement('i');
+    bit.className='confetti';
+    bit.style.left=Math.random()*100+'%';
+    bit.style.background=['#f44635','#ffbf22','#356cdb','#f996bc'][i%4];
+    bit.style.setProperty('--x', Math.random()*160-80+'px');
+    bit.style.animationDelay=Math.random()*.8+'s';
+    bit.onanimationend=()=>bit.remove();
+    document.body.append(bit);
+  }
+}
+pages.forEach((page,i)=>{
+  page.querySelector('button').onclick=()=>{
+    if(i===pages.length-1) return celebrate();
+    if(page.querySelector('.cake')){
+      page.querySelector('.cake').classList.add('out');
+      page.querySelector('button').disabled=true;
+      setTimeout(()=>{
+        page.querySelector('button').disabled=false;
+        if(current===i) show(i+1);
+      },650);
+    }else show(i+1);
+  };
+});
+back.onclick=()=>show(current-1);
+start.onclick=()=>show(0);
+show(0);
+</script>
+</html>
