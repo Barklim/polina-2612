@@ -59,6 +59,11 @@ small{display:block;font: bold 13px monospace;text-transform:uppercase;letter-sp
 .sticker{width:min(42%,175px)}
 section:last-child p{font-size:17px}
 @media(max-width:410px){h2{font-size:24px}footer{letter-spacing:0;gap:2px}.back{font-size:13px;padding:8px 4px}}
+.berry-guest{position:absolute;z-index:3;right:clamp(-62px,calc(135px - 50vw),-14px);bottom:-12px;width:89px;border:5px solid white;border-radius:50%;box-shadow:0 3px 9px #482a2633;transform:rotate(9deg)}
+.sticker[hidden]{display:none}
+.reactions img:nth-child(even){transform:rotate(5deg)}
+.reactions img:not([hidden]){animation:appear .24s ease-out}
+@media(prefers-reduced-motion:reduce){.berry-guest{display:none}}
 </style>
 <main>
 <article>
@@ -94,13 +99,23 @@ section:last-child p{font-size:17px}
 </section>
 <section hidden>
 <h2>С малиной!</h2>
-<div class="cake" aria-label="Меренговый торт с малиной и тремя свечами" role="img"><i></i><i></i><i></i><div class="berries"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+<div class="cake" aria-label="Меренговый торт с тремя свечами. Малина ест малину." role="img">
+  <i></i><i></i><i></i>
+  <div class="berries"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  <img class="berry-guest" src="raspberry.webp" alt="">
+</div>
 <p>Загадывай. Я пока отвернусь.</p>
 <button>Задуть свечи</button>
 </section>
 <section hidden>
 <h2>С днём рождения, Полин!</h2>
-<img src="32.webp" class="sticker" alt="Кот в красных очках">
+<div class="reactions" aria-live="polite">
+  <img src="snow.webp" class="sticker" alt="Два кота сидят рядом на снегу и смотрят на город">
+  <img src="fireworks.webp" class="sticker" alt="Кот в колпаке на фоне салюта" data-still hidden>
+  <img src="dance.webp" class="sticker" alt="Котёнок танцует" hidden>
+  <img src="nuggets.webp" class="sticker" alt="Котёнок в ведре наггетсов" hidden>
+  <img src="32.webp" class="sticker" alt="Кот в красных очках" data-still hidden>
+</div>
 <p>Есть у меня такая привычка. Вижу какую-нибудь хрень, ещё сам посмеяться не успел, а уже ищу, где ты у меня в телеге.</p>
 <p>Хочу, чтоб мы с тобой и лет в восемьдесят так же сидели, ржали. Только рядом, на одной кухне. И чтоб ты мне всё-таки объяснила, что такое сахзам.</p>
 <p>А если что случится, хоть в три ночи звони. Я поворчу, конечно, но приеду.</p>
@@ -115,6 +130,16 @@ section:last-child p{font-size:17px}
 const pages = [...document.querySelectorAll('section')];
 const [back, start] = document.querySelectorAll('.back');
 const dots = document.querySelector('#dots');
+const reactions = [...document.querySelectorAll('.reactions img')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function changeReaction(reset = false) {
+  const choices = reducedMotion.matches
+    ? reactions.filter(img => img.hasAttribute('data-still'))
+    : reactions;
+  const active = choices.findIndex(img => !img.hidden);
+  const next = reset ? 0 : (active + 1) % choices.length;
+  reactions.forEach(img => img.hidden = img !== choices[next]);
+}
 let current = 0;
 function show(index) {
   current = index;
@@ -129,7 +154,10 @@ function show(index) {
     return dot;
   }));
   document.querySelector('.cake').classList.remove('out');
-  if (index === pages.length - 1) celebrate();
+  if (index === pages.length - 1) {
+    changeReaction(true);
+    celebrate();
+  }
   window.scrollTo(0,0);
 }
 function celebrate(){
@@ -147,7 +175,10 @@ function celebrate(){
 }
 pages.forEach((page,i)=>{
   page.querySelector('button').onclick=()=>{
-    if(i===pages.length-1) return celebrate();
+    if(i===pages.length-1) {
+      changeReaction();
+      return celebrate();
+    }
     if(page.querySelector('.cake')){
       page.querySelector('.cake').classList.add('out');
       page.querySelector('button').disabled=true;
